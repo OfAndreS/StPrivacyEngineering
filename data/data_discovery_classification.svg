@@ -1,0 +1,456 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Bases de dados estruturadas e não estruturadas sendo analisadas em cinza e classificadas progressivamente quanto à LGPD">
+  <defs>
+    <style>
+      .label {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        fill: #111827;
+      }
+      .tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .legend {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #334155;
+      }
+      .wire-blue {
+        fill: none;
+        stroke: #3f7bde;
+        stroke-width: 1.75;
+        stroke-dasharray: 5 5;
+        opacity: 0.75;
+      }
+    </style>
+
+    <!-- Sombra suave editorial -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+
+    <!-- Recorte circular para a linha de varredura na lupa -->
+    <clipPath id="lensClip">
+      <circle cx="82" cy="182" r="19" />
+    </clipPath>
+
+    <!-- Caminhos de envio de análise do Scanner para o Painel -->
+    <path id="scan-top" d="M 146 184 C 174 184, 178 130, 210 130" />
+    <path id="scan-mid" d="M 146 200 L 210 200" />
+    <path id="scan-bot" d="M 146 216 C 174 216, 178 270, 210 270" />
+
+    <!-- Badge reutilizável: OK (Verde) -->
+    <g id="badge-ok">
+      <circle cx="0" cy="0" r="11" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+      <path d="M -4.5 0.3 L -1.3 3.5 L 5 -3.2" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Badge reutilizável: Atenção (Amarelo/Âmbar) -->
+    <g id="badge-warn">
+      <circle cx="0" cy="0" r="13" fill="#f59e0b" opacity="0.25">
+        <animate attributeName="r" values="11;16;11" dur="2.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.38;0.06;0.38" dur="2.4s" repeatCount="indefinite" />
+      </circle>
+      <path d="M 0 -11 L 11.5 9.5 C 12.1 10.5 11.4 11.5 10.2 11.5 L -10.2 11.5 C -11.4 11.5 -12.1 10.5 -11.5 9.5 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+      <line x1="0" y1="-4.5" x2="0" y2="3" stroke="#111827" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="0" cy="7.2" r="1.4" fill="#111827" />
+    </g>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="600" height="400" rx="16" fill="#ffffff" />
+
+  <!-- ========================================================= -->
+  <!-- CONEXÕES ANIMADAS (SCANNER -> RELATÓRIO/BASES)            -->
+  <!-- ========================================================= -->
+  <use href="#scan-top" class="wire-blue" />
+  <use href="#scan-mid" class="wire-blue" />
+  <use href="#scan-bot" class="wire-blue" />
+
+  <circle r="3.5" fill="#3f7bde">
+    <animateMotion dur="2s" repeatCount="indefinite">
+      <mpath href="#scan-top" />
+    </animateMotion>
+  </circle>
+  <circle r="3.5" fill="#3f7bde">
+    <animateMotion dur="1.7s" begin="0.4s" repeatCount="indefinite">
+      <mpath href="#scan-mid" />
+    </animateMotion>
+  </circle>
+  <circle r="3.5" fill="#3f7bde">
+    <animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite">
+      <mpath href="#scan-bot" />
+    </animateMotion>
+  </circle>
+
+  <!-- ========================================================= -->
+  <!-- MOTOR DE DESCOBERTA / SCANNER (ESQUERDA)                  -->
+  <!-- ========================================================= -->
+  <g filter="url(#softShadow)">
+    <rect x="26" y="132" width="120" height="136" rx="14" fill="#ffffff" stroke="#111827" stroke-width="2" />
+
+    <!-- Onda de varredura -->
+    <circle cx="82" cy="182" r="20" fill="none" stroke="#3f7bde" stroke-width="1.5" opacity="0.45">
+      <animate attributeName="r" values="20;36" dur="2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.5;0" dur="2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Lupa de análise -->
+    <circle cx="82" cy="182" r="20" fill="#ebf2fd" stroke="#111827" stroke-width="2" />
+
+    <!-- Linhas internas e feixe animado dentro da lupa -->
+    <g clip-path="url(#lensClip)">
+      <line x1="68" y1="175" x2="96" y2="175" stroke="#94a3b8" stroke-width="1.75" stroke-linecap="round" />
+      <line x1="68" y1="183" x2="90" y2="183" stroke="#94a3b8" stroke-width="1.75" stroke-linecap="round" />
+      <line x1="68" y1="191" x2="84" y2="191" stroke="#cbd5e1" stroke-width="1.75" stroke-linecap="round" />
+      <rect x="62" y="164" width="40" height="5" fill="#3f7bde" opacity="0.45">
+        <animate attributeName="y" values="162;197;162" dur="2s" repeatCount="indefinite" />
+      </rect>
+    </g>
+
+    <!-- Cabo da lupa -->
+    <line x1="96" y1="196" x2="109" y2="209" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Rótulo mínimo -->
+    <text x="86" y="246" text-anchor="middle" class="label">Discovery</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- PAINEL / RELATÓRIO DE CLASSIFICAÇÃO DAS BASES (DIREITA)   -->
+  <!-- ========================================================= -->
+  <g filter="url(#softShadow)">
+    <rect x="210" y="26" width="366" height="348" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+    <!-- Cabeçalho minimalista de aplicação/relatório -->
+    <line x1="210" y1="54" x2="576" y2="54" stroke="#e2e8f0" stroke-width="1.25" />
+    <circle cx="228" cy="40" r="3.5" fill="#cbd5e1" />
+    <circle cx="240" cy="40" r="3.5" fill="#cbd5e1" />
+    <circle cx="252" cy="40" r="3.5" fill="#cbd5e1" />
+
+    <!-- Barra resumo visual que preenche conforme as bases são classificadas -->
+    <rect x="466" y="36" width="46" height="8" rx="4" fill="#e2e8f0" />
+    <rect x="514" y="36" width="46" height="8" rx="4" fill="#e2e8f0" />
+    <rect x="466" y="36" width="0" height="8" rx="4" fill="#10b981">
+      <animate attributeName="width" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.11;0.15;0.27;0.31;0.43;0.47;0.90;0.96;1"
+        values="0;0;15;15;31;31;46;46;0;0" />
+    </rect>
+    <rect x="514" y="36" width="0" height="8" rx="4" fill="#f59e0b">
+      <animate attributeName="width" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.19;0.23;0.35;0.39;0.51;0.55;0.90;0.96;1"
+        values="0;0;15;15;31;31;46;46;0;0" />
+    </rect>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LINHA 1: BASES ESTRUTURADAS / NUVEM                       -->
+  <!-- ========================================================= -->
+
+  <!-- 1. BANCO SQL (Cinza -> Varredura -> Verde) -->
+  <g transform="translate(226, 70)">
+    <rect width="102" height="122" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.75">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.08;0.11;0.15;0.90;0.96;1"
+        values="#f1f5f9;#f1f5f9;#ebf2fd;#f0fdf4;#f0fdf4;#f1f5f9;#f1f5f9" />
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.08;0.11;0.15;0.90;0.96;1"
+        values="#cbd5e1;#cbd5e1;#3f7bde;#10b981;#10b981;#cbd5e1;#cbd5e1" />
+    </rect>
+    <!-- Cilindro SQL -->
+    <g transform="translate(23, 19)" stroke="#64748b">
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.08;0.11;0.15;0.90;0.96;1"
+        values="#64748b;#64748b;#1e3a8a;#111827;#111827;#64748b;#64748b" />
+      <path d="M 4 12 L 4 46 C 4 51 15 55 28 55 C 41 55 52 51 52 46 L 52 12 Z" fill="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+      <ellipse cx="28" cy="12" rx="24" ry="7.5" fill="#e2e8f0" stroke-width="1.8">
+        <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.08;0.11;0.15;0.90;0.96;1"
+          values="#e2e8f0;#e2e8f0;#dbeafe;#d1fae5;#d1fae5;#e2e8f0;#e2e8f0" />
+      </ellipse>
+      <path d="M 4 24 C 4 29 15 33 28 33 C 41 33 52 29 52 24" fill="none" stroke-width="1.6" />
+      <path d="M 4 36 C 4 41 15 45 28 45 C 41 45 52 41 52 36" fill="none" stroke-width="1.6" />
+    </g>
+    <!-- Metadado (Cinza -> Verde) -->
+    <rect x="15" y="92" width="72" height="20" rx="10" fill="#e2e8f0">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.08;0.11;0.15;0.90;0.96;1"
+        values="#e2e8f0;#e2e8f0;#dbeafe;#d1fae5;#d1fae5;#e2e8f0;#e2e8f0" />
+    </rect>
+    <circle cx="27" cy="102" r="3.5" fill="#94a3b8">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.08;0.11;0.15;0.90;0.96;1"
+        values="#94a3b8;#94a3b8;#3f7bde;#10b981;#10b981;#94a3b8;#94a3b8" />
+    </circle>
+    <text x="56" y="105.5" text-anchor="middle" class="tag" fill="#64748b"><animate attributeName="fill" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.11;0.15;0.90;0.96;1" values="#64748b;#64748b;#1d4ed8;#047857;#047857;#64748b;#64748b" />SQL</text>
+    <!-- Badge OK -->
+    <use href="#badge-ok" x="96" y="6" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.08;0.12;0.15;0.90;0.95;1"
+        values="0;0;0;1;1;0;0" />
+    </use>
+  </g>
+
+  <!-- 2. PLANILHAS / CSV (Cinza -> Varredura -> Amarelo/Âmbar) -->
+  <g transform="translate(342, 70)">
+    <rect width="102" height="122" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.75">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+        values="#f1f5f9;#f1f5f9;#ebf2fd;#fffbeb;#fffbeb;#f1f5f9;#f1f5f9" />
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+        values="#cbd5e1;#cbd5e1;#3f7bde;#f59e0b;#f59e0b;#cbd5e1;#cbd5e1" />
+    </rect>
+    <!-- Planilha / Tabela -->
+    <g transform="translate(23, 21)" stroke="#64748b">
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+        values="#64748b;#64748b;#1e3a8a;#111827;#111827;#64748b;#64748b" />
+      <rect x="4" y="4" width="48" height="48" rx="5" fill="#ffffff" stroke-width="1.8" />
+      <rect x="5" y="5" width="46" height="13" rx="4" fill="#e2e8f0" stroke="none">
+        <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+          values="#e2e8f0;#e2e8f0;#dbeafe;#fef3c7;#fef3c7;#e2e8f0;#e2e8f0" />
+      </rect>
+      <line x1="4" y1="18" x2="52" y2="18" stroke-width="1.5" />
+      <line x1="4" y1="30" x2="52" y2="30" stroke="#cbd5e1" stroke-width="1.4" />
+      <line x1="4" y1="41" x2="52" y2="41" stroke="#cbd5e1" stroke-width="1.4" />
+      <line x1="22" y1="18" x2="22" y2="52" stroke="#cbd5e1" stroke-width="1.4" />
+      <line x1="38" y1="18" x2="38" y2="52" stroke="#cbd5e1" stroke-width="1.4" />
+      <rect x="25" y="33" width="10" height="5" rx="2" fill="#cbd5e1" stroke="none">
+        <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+          values="#cbd5e1;#cbd5e1;#3f7bde;#f59e0b;#f59e0b;#cbd5e1;#cbd5e1" />
+      </rect>
+    </g>
+    <!-- Metadado (Cinza -> Amarelo) -->
+    <rect x="15" y="92" width="72" height="20" rx="10" fill="#e2e8f0">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+        values="#e2e8f0;#e2e8f0;#dbeafe;#fef3c7;#fef3c7;#e2e8f0;#e2e8f0" />
+    </rect>
+    <circle cx="27" cy="102" r="3.5" fill="#94a3b8">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.16;0.19;0.23;0.90;0.96;1"
+        values="#94a3b8;#94a3b8;#3f7bde;#f59e0b;#f59e0b;#94a3b8;#94a3b8" />
+    </circle>
+    <text x="56" y="105.5" text-anchor="middle" class="tag" fill="#64748b"><animate attributeName="fill" dur="12s" repeatCount="indefinite" keyTimes="0;0.16;0.19;0.23;0.90;0.96;1" values="#64748b;#64748b;#1d4ed8;#b45309;#b45309;#64748b;#64748b" />CSV</text>
+    <!-- Badge Atenção -->
+    <use href="#badge-warn" x="96" y="6" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.16;0.20;0.23;0.90;0.95;1"
+        values="0;0;0;1;1;0;0" />
+    </use>
+  </g>
+
+  <!-- 3. CLOUD / DATA LAKE (Cinza -> Varredura -> Verde) -->
+  <g transform="translate(458, 70)">
+    <rect width="102" height="122" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.75">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+        values="#f1f5f9;#f1f5f9;#ebf2fd;#f0fdf4;#f0fdf4;#f1f5f9;#f1f5f9" />
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+        values="#cbd5e1;#cbd5e1;#3f7bde;#10b981;#10b981;#cbd5e1;#cbd5e1" />
+    </rect>
+    <!-- Nuvem -->
+    <g transform="translate(19, 25)">
+      <path d="M 16 42 L 49 42 C 56 42 61 37 61 30.5 C 61 24.5 56.5 19.8 50.6 19.2 C 49.1 10.6 41.6 4 32.5 4 C 22.8 4 14.9 11.4 14.1 20.8 C 8.4 21.7 4 26.6 4 32.5 C 4 37.8 9.2 42 16 42 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round">
+        <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+          values="#64748b;#64748b;#1e3a8a;#111827;#111827;#64748b;#64748b" />
+      </path>
+      <path d="M 22 31 L 43 31" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round">
+        <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+          values="#cbd5e1;#cbd5e1;#3f7bde;#10b981;#10b981;#cbd5e1;#cbd5e1" />
+      </path>
+      <path d="M 27 24 L 38 24" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round">
+        <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+          values="#e2e8f0;#e2e8f0;#93c5fd;#a7f3d0;#a7f3d0;#e2e8f0;#e2e8f0" />
+      </path>
+    </g>
+    <!-- Metadado (Cinza -> Verde) -->
+    <rect x="15" y="92" width="72" height="20" rx="10" fill="#e2e8f0">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+        values="#e2e8f0;#e2e8f0;#dbeafe;#d1fae5;#d1fae5;#e2e8f0;#e2e8f0" />
+    </rect>
+    <circle cx="25" cy="102" r="3.5" fill="#94a3b8">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.24;0.27;0.31;0.90;0.96;1"
+        values="#94a3b8;#94a3b8;#3f7bde;#10b981;#10b981;#94a3b8;#94a3b8" />
+    </circle>
+    <text x="57" y="105.5" text-anchor="middle" class="tag" fill="#64748b"><animate attributeName="fill" dur="12s" repeatCount="indefinite" keyTimes="0;0.24;0.27;0.31;0.90;0.96;1" values="#64748b;#64748b;#1d4ed8;#047857;#047857;#64748b;#64748b" />Cloud</text>
+    <!-- Badge OK -->
+    <use href="#badge-ok" x="96" y="6" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.24;0.28;0.31;0.90;0.95;1"
+        values="0;0;0;1;1;0;0" />
+    </use>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LINHA 2: BASES NÃO ESTRUTURADAS                           -->
+  <!-- ========================================================= -->
+
+  <!-- 4. DRIVE / PASTAS (Cinza -> Varredura -> Amarelo/Âmbar) -->
+  <g transform="translate(226, 208)">
+    <rect width="102" height="122" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.75">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+        values="#f1f5f9;#f1f5f9;#ebf2fd;#fffbeb;#fffbeb;#f1f5f9;#f1f5f9" />
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+        values="#cbd5e1;#cbd5e1;#3f7bde;#f59e0b;#f59e0b;#cbd5e1;#cbd5e1" />
+    </rect>
+    <!-- Pasta -->
+    <g transform="translate(19, 22)">
+      <path d="M 7 10 L 24 10 L 29 16 L 57 16 C 59.5 16 61 17.5 61 20 L 61 46 C 61 48.5 59.5 50 57 50 L 7 50 C 4.5 50 3 48.5 3 46 L 3 14 C 3 11.5 4.5 10 7 10 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round">
+        <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+          values="#e2e8f0;#e2e8f0;#dbeafe;#fef3c7;#fef3c7;#e2e8f0;#e2e8f0" />
+        <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+          values="#64748b;#64748b;#1e3a8a;#111827;#111827;#64748b;#64748b" />
+      </path>
+      <rect x="11" y="24" width="42" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <line x1="17" y1="30" x2="39" y2="30" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="17" y1="36" x2="32" y2="36" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="46" cy="33" r="3" fill="#cbd5e1">
+        <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+          values="#cbd5e1;#cbd5e1;#3f7bde;#f59e0b;#f59e0b;#cbd5e1;#cbd5e1" />
+      </circle>
+    </g>
+    <!-- Metadado (Cinza -> Amarelo) -->
+    <rect x="15" y="92" width="72" height="20" rx="10" fill="#e2e8f0">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+        values="#e2e8f0;#e2e8f0;#dbeafe;#fef3c7;#fef3c7;#e2e8f0;#e2e8f0" />
+    </rect>
+    <circle cx="25" cy="102" r="3.5" fill="#94a3b8">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.32;0.35;0.39;0.90;0.96;1"
+        values="#94a3b8;#94a3b8;#3f7bde;#f59e0b;#f59e0b;#94a3b8;#94a3b8" />
+    </circle>
+    <text x="57" y="105.5" text-anchor="middle" class="tag" fill="#64748b"><animate attributeName="fill" dur="12s" repeatCount="indefinite" keyTimes="0;0.32;0.35;0.39;0.90;0.96;1" values="#64748b;#64748b;#1d4ed8;#b45309;#b45309;#64748b;#64748b" />Drive</text>
+    <!-- Badge Atenção -->
+    <use href="#badge-warn" x="96" y="6" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.32;0.36;0.39;0.90;0.95;1"
+        values="0;0;0;1;1;0;0" />
+    </use>
+  </g>
+
+  <!-- 5. DOCUMENTOS / ARQUIVOS (Cinza -> Varredura -> Verde) -->
+  <g transform="translate(342, 208)">
+    <rect width="102" height="122" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.75">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+        values="#f1f5f9;#f1f5f9;#ebf2fd;#f0fdf4;#f0fdf4;#f1f5f9;#f1f5f9" />
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+        values="#cbd5e1;#cbd5e1;#3f7bde;#10b981;#10b981;#cbd5e1;#cbd5e1" />
+    </rect>
+    <!-- Documento -->
+    <g transform="translate(26, 20)" stroke="#64748b">
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+        values="#64748b;#64748b;#1e3a8a;#111827;#111827;#64748b;#64748b" />
+      <path d="M 6 4 L 32 4 L 44 16 L 44 50 C 44 52.2 42.2 54 40 54 L 6 54 C 3.8 54 2 52.2 2 50 L 2 8 C 2 5.8 3.8 4 6 4 Z" fill="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M 32 4 L 32 16 L 44 16" fill="#e2e8f0" stroke-width="1.6" stroke-linejoin="round">
+        <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+          values="#e2e8f0;#e2e8f0;#dbeafe;#d1fae5;#d1fae5;#e2e8f0;#e2e8f0" />
+      </path>
+      <line x1="10" y1="26" x2="36" y2="26" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round">
+        <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+          values="#cbd5e1;#cbd5e1;#3f7bde;#10b981;#10b981;#cbd5e1;#cbd5e1" />
+      </line>
+      <line x1="10" y1="35" x2="34" y2="35" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+      <line x1="10" y1="43" x2="26" y2="43" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <!-- Metadado (Cinza -> Verde) -->
+    <rect x="15" y="92" width="72" height="20" rx="10" fill="#e2e8f0">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+        values="#e2e8f0;#e2e8f0;#dbeafe;#d1fae5;#d1fae5;#e2e8f0;#e2e8f0" />
+    </rect>
+    <circle cx="26" cy="102" r="3.5" fill="#94a3b8">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.40;0.43;0.47;0.90;0.96;1"
+        values="#94a3b8;#94a3b8;#3f7bde;#10b981;#10b981;#94a3b8;#94a3b8" />
+    </circle>
+    <text x="57" y="105.5" text-anchor="middle" class="tag" fill="#64748b"><animate attributeName="fill" dur="12s" repeatCount="indefinite" keyTimes="0;0.40;0.43;0.47;0.90;0.96;1" values="#64748b;#64748b;#1d4ed8;#047857;#047857;#64748b;#64748b" />Docs</text>
+    <!-- Badge OK -->
+    <use href="#badge-ok" x="96" y="6" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.40;0.44;0.47;0.90;0.95;1"
+        values="0;0;0;1;1;0;0" />
+    </use>
+  </g>
+
+  <!-- 6. E-MAIL (Cinza -> Varredura -> Amarelo/Âmbar) -->
+  <g transform="translate(458, 208)">
+    <rect width="102" height="122" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.75">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.48;0.51;0.55;0.90;0.96;1"
+        values="#f1f5f9;#f1f5f9;#ebf2fd;#fffbeb;#fffbeb;#f1f5f9;#f1f5f9" />
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.48;0.51;0.55;0.90;0.96;1"
+        values="#cbd5e1;#cbd5e1;#3f7bde;#f59e0b;#f59e0b;#cbd5e1;#cbd5e1" />
+    </rect>
+    <!-- Envelope -->
+    <g transform="translate(19, 25)" stroke="#64748b">
+      <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.48;0.51;0.55;0.90;0.96;1"
+        values="#64748b;#64748b;#1e3a8a;#111827;#111827;#64748b;#64748b" />
+      <rect x="4" y="8" width="56" height="36" rx="6" fill="#ffffff" stroke-width="1.8" />
+      <path d="M 6 10 L 32 29 L 58 10" fill="none" stroke-width="1.8" stroke-linejoin="round" />
+      <line x1="18" y1="36" x2="46" y2="36" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round">
+        <animate attributeName="stroke" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.48;0.51;0.55;0.90;0.96;1"
+          values="#e2e8f0;#e2e8f0;#93c5fd;#fde68a;#fde68a;#e2e8f0;#e2e8f0" />
+      </line>
+    </g>
+    <!-- Metadado (Cinza -> Amarelo) -->
+    <rect x="15" y="92" width="72" height="20" rx="10" fill="#e2e8f0">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.48;0.51;0.55;0.90;0.96;1"
+        values="#e2e8f0;#e2e8f0;#dbeafe;#fef3c7;#fef3c7;#e2e8f0;#e2e8f0" />
+    </rect>
+    <circle cx="24" cy="102" r="3.5" fill="#94a3b8">
+      <animate attributeName="fill" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.48;0.51;0.55;0.90;0.96;1"
+        values="#94a3b8;#94a3b8;#3f7bde;#f59e0b;#f59e0b;#94a3b8;#94a3b8" />
+    </circle>
+    <text x="57" y="105.5" text-anchor="middle" class="tag" fill="#64748b"><animate attributeName="fill" dur="12s" repeatCount="indefinite" keyTimes="0;0.48;0.51;0.55;0.90;0.96;1" values="#64748b;#64748b;#1d4ed8;#b45309;#b45309;#64748b;#64748b" />E-mail</text>
+    <!-- Badge Atenção -->
+    <use href="#badge-warn" x="96" y="6" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.48;0.52;0.55;0.90;0.95;1"
+        values="0;0;0;1;1;0;0" />
+    </use>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LEGENDA MÍNIMA                                            -->
+  <!-- ========================================================= -->
+  <g transform="translate(306, 353)">
+    <circle cx="0" cy="0" r="6" fill="#10b981" />
+    <path d="M -2.6 0.2 L -0.7 2.1 L 2.9 -1.9" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="12" y="4" class="legend">Livre</text>
+  </g>
+
+  <g transform="translate(394, 353)">
+    <path d="M 0 -6.5 L 6.8 5.5 L -6.8 5.5 Z" fill="#f59e0b" stroke="#111827" stroke-width="1.1" stroke-linejoin="round" />
+    <line x1="0" y1="-2.2" x2="0" y2="1.5" stroke="#111827" stroke-width="1.4" stroke-linecap="round" />
+    <circle cx="0" cy="3.6" r="0.85" fill="#111827" />
+    <text x="12" y="4" class="legend">Atenção LGPD</text>
+  </g>
+</svg>

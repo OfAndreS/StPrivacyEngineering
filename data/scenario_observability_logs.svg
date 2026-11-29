@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Erros de API com dados pessoais interceptados e mascarados pelo Presidio antes de serem enviados ao Sentry, Logs e Jira">
+  <defs>
+    <style>
+      .obs-label {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        fill: #111827;
+      }
+      .obs-tag-red {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        fill: #b91c1c;
+      }
+      .obs-tag-blue {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        fill: #1d4ed8;
+      }
+      .obs-wire-red {
+        fill: none;
+        stroke: #ef4444;
+        stroke-width: 1.8;
+        stroke-dasharray: 5 5;
+        opacity: 0.78;
+      }
+      .obs-wire-ok {
+        fill: none;
+        stroke: #10b981;
+        stroke-width: 1.85;
+        stroke-dasharray: 5 5;
+        opacity: 0.88;
+      }
+    </style>
+
+    <filter id="obs-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+
+    <!-- Caminhos com IDs únicos -->
+    <path id="obs-in" d="M 164 200 L 226 200" />
+    <path id="obs-out-top" d="M 374 182 C 406 182, 406 118, 438 118" />
+    <path id="obs-out-bot" d="M 374 218 C 406 218, 406 282, 438 282" />
+
+    <!-- Badges únicos -->
+    <g id="obs-badge-err">
+      <circle cx="0" cy="0" r="12" fill="#ef4444" opacity="0.2">
+        <animate attributeName="r" values="10;15;10" dur="2.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.34;0.05;0.34" dur="2.2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="10.5" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+      <line x1="0" y1="-4.2" x2="0" y2="1.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="0" cy="5.2" r="1.3" fill="#ffffff" />
+    </g>
+
+    <g id="obs-badge-ok">
+      <circle cx="0" cy="0" r="10.5" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+      <path d="M -4.2 0.2 L -1.2 3.2 L 4.6 -3" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="600" height="400" rx="16" fill="#ffffff" />
+
+  <!-- Conexões -->
+  <use href="#obs-in" class="obs-wire-red" />
+  <use href="#obs-out-top" class="obs-wire-ok" />
+  <use href="#obs-out-bot" class="obs-wire-ok" />
+
+  <!-- Tag acima da linha de entrada -->
+  <g transform="translate(174, 174)">
+    <rect width="42" height="17" rx="8.5" fill="#fee2e2" />
+    <text x="21" y="11.5" text-anchor="middle" class="obs-tag-red">500</text>
+  </g>
+
+  <!-- Pacotes animados (Vermelho entra -> Verde sai!) -->
+  <circle r="4" fill="#ef4444">
+    <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#obs-in" /></animateMotion>
+  </circle>
+  <circle r="4" fill="#10b981">
+    <animateMotion dur="2s" begin="0.5s" repeatCount="indefinite"><mpath href="#obs-out-top" /></animateMotion>
+  </circle>
+  <circle r="4" fill="#10b981">
+    <animateMotion dur="2s" begin="0.9s" repeatCount="indefinite"><mpath href="#obs-out-bot" /></animateMotion>
+  </circle>
+
+  <!-- ========================================================= -->
+  <!-- ESQUERDA: API / ERRO COM PAYLOAD EXPOSTO                  -->
+  <!-- ========================================================= -->
+  <g transform="translate(28, 118)" filter="url(#obs-shadow)">
+    <rect width="136" height="164" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8" />
+    <!-- Janela de erro / payload -->
+    <g transform="translate(22, 26)">
+      <rect x="2" y="4" width="88" height="72" rx="7" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <circle cx="13" cy="14" r="2.5" fill="#ef4444" />
+      <circle cx="22" cy="14" r="2.5" fill="#f59e0b" />
+      <circle cx="31" cy="14" r="2.5" fill="#cbd5e1" />
+      <line x1="2" y1="23" x2="90" y2="23" stroke="#e2e8f0" stroke-width="1.2" />
+      <line x1="12" y1="35" x2="50" y2="35" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+      <rect x="12" y="44" width="66" height="10" rx="4" fill="#fca5a5" />
+      <line x1="12" y1="63" x2="44" y2="63" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <text x="68" y="138" text-anchor="middle" class="obs-label">API / Erro</text>
+    <use href="#obs-badge-err" x="130" y="6" />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CENTRO: PRESIDIO (MIDDLEWARE DE LOGS)                     -->
+  <!-- ========================================================= -->
+  <g transform="translate(226, 108)" filter="url(#obs-shadow)">
+    <rect width="148" height="184" rx="14" fill="#ffffff" stroke="#111827" stroke-width="2" />
+
+    <!-- Pulso suave -->
+    <circle cx="74" cy="62" r="30" fill="none" stroke="#3f7bde" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="28;42" dur="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.45;0" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Escudo -->
+    <path d="M 74 22 L 106 33 L 106 62 C 106 82 90 95 74 101 C 58 95 42 82 42 62 L 42 33 Z" fill="#ebf2fd" stroke="#111827" stroke-width="2" stroke-linejoin="round" />
+    <rect x="54" y="48" width="40" height="6" rx="3" fill="#94a3b8" />
+    <rect x="54" y="59" width="32" height="6" rx="3" fill="#10b981" />
+    <rect x="54" y="70" width="24" height="6" rx="3" fill="#3f7bde" />
+
+    <text x="74" y="132" text-anchor="middle" class="obs-label">Presidio</text>
+    <rect x="26" y="146" width="96" height="20" rx="10" fill="#dbeafe" />
+    <text x="74" y="159.5" text-anchor="middle" class="obs-tag-blue">Middleware</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- TOPO DIREITA: SENTRY / LOGS                               -->
+  <!-- ========================================================= -->
+  <g transform="translate(438, 56)" filter="url(#obs-shadow)">
+    <rect width="136" height="124" rx="12" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8" />
+    <!-- Monitoramento / trace -->
+    <g transform="translate(26, 20)">
+      <rect x="2" y="4" width="80" height="54" rx="7" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <path d="M 12 36 L 26 36 L 34 20 L 44 44 L 54 28 L 62 36 L 72 36" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="12" y="12" width="26" height="5" rx="2.5" fill="#d1fae5" />
+    </g>
+    <text x="68" y="106" text-anchor="middle" class="obs-label">Sentry / Logs</text>
+    <use href="#obs-badge-ok" x="130" y="6" />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- BASE DIREITA: JIRA / TICKETS                              -->
+  <!-- ========================================================= -->
+  <g transform="translate(438, 220)" filter="url(#obs-shadow)">
+    <rect width="136" height="124" rx="12" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8" />
+    <!-- Cartão de chamado / bug -->
+    <g transform="translate(36, 18)">
+      <rect x="4" y="4" width="56" height="54" rx="7" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <rect x="13" y="14" width="22" height="7" rx="3.5" fill="#dbeafe" />
+      <line x1="13" y1="30" x2="50" y2="30" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+      <rect x="13" y="38" width="32" height="7" rx="3.5" fill="#a7f3d0" />
+      <line x1="13" y1="51" x2="36" y2="51" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <text x="68" y="106" text-anchor="middle" class="obs-label">Jira / Tickets</text>
+    <use href="#obs-badge-ok" x="130" y="6" />
+  </g>
+</svg>
